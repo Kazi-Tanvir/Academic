@@ -1,6 +1,6 @@
 <div align="center">
-  <h1>🔬 CSE 1101 - Lab Experiments</h1>
-  <p><em>Hands-on Structured Programming Tasks</em></p>
+  <h1>🔬 CSE 1215 - Lab Experiments</h1>
+  <p><em>Hands-on Data Structures &amp; Algorithms Tasks (C)</em></p>
   <hr>
 </div>
 
@@ -17,64 +17,24 @@
     </thead>
     <tbody>
       <tr>
-        <td>Session 1</td>
-        <td>Ubuntu Environment Setup</td>
-        <td align="center"><code>19/04/2026</code></td>
+        <td>Session 1 (Labs 01–03)</td>
+        <td>Memory Addresses, Student Struct Array &amp; Struct Pointers</td>
+        <td align="center"><code>09/11/2026</code></td>
       </tr>
       <tr>
-        <td>Session 2</td>
-        <td>Variable Swapping (With/Without temp)</td>
-        <td align="center"><code>16/05/2026</code></td>
+        <td>Session 2 (Labs 04–05)</td>
+        <td>Linked List Basics &amp; Chained Student Records; Lab Project 1 (<a href="../04_LAB_PROJECT/01_STUDENT/"><code>01_STUDENT/</code></a>)</td>
+        <td align="center"><code>16/11/2026</code></td>
       </tr>
       <tr>
-        <td>Session 3</td>
-        <td>Age Calculator, Change Calculator</td>
-        <td align="center"><code>12/05/2026</code></td>
+        <td>Session 3 (Lab 06)</td>
+        <td>Dynamic Singly Linked List — Head/Tail/Position Insertion &amp; Deletion by Value</td>
+        <td align="center"><code>23/11/2026</code></td>
       </tr>
       <tr>
-        <td>Session 4</td>
-        <td>CGPA Calculator, Discount Calculator</td>
-        <td align="center"><code>10/05/2026</code></td>
-      </tr>
-      <tr>
-        <td>Session 5</td>
-        <td>Hollow Patterns, Pascal Triangle, Password Validation, Budget Shopping</td>
-        <td align="center"><code>17/05/2026</code></td>
-      </tr>
-      <tr>
-        <td>Session 6</td>
-        <td>Array Sorting, Value Swapping, Duplicate Removal, Array Merging</td>
-        <td align="center"><code>28/06/2026</code></td>
-      </tr>
-      <tr>
-        <td>Session 7</td>
-        <td>Recursion: Sum Array, Reverse Array, Merge Sort</td>
-        <td align="center"><code>05/07/2026</code></td>
-      </tr>
-      <tr>
-        <td>Session 8</td>
-        <td>Pointers: Sort, Swap, Remove, Merge, Recursion Sum, Reverse, Merge Sort</td>
-        <td align="center"><code>02/08/2026</code></td>
-      </tr>
-      <tr>
-        <td>Session 9</td>
-        <td>Dynamic 2D Matrix (DMA & Pointers)</td>
-        <td align="center"><code>09/08/2026</code></td>
-      </tr>
-      <tr>
-        <td>Session 10</td>
-        <td>Titanic Dataset CSV Analysis: Filtering, Age Grouping & Demographic Breakdown</td>
-        <td align="center"><code>19/08/2026</code></td>
-      </tr>
-      <tr>
-        <td>Session 11</td>
-        <td>BMP Image Grayscale Conversion (Structs & File I/O)</td>
-        <td align="center"><code>25/08/2026</code></td>
-      </tr>
-      <tr>
-        <td>Session 12</td>
-        <td>Student Roster App (Structs, Pointers & Menu-Driven)</td>
-        <td align="center"><code>30/08/2026</code></td>
+        <td>Session 4 (Lab 07)</td>
+        <td>Recursive Factorial Calculation</td>
+        <td align="center"><code>30/11/2026</code></td>
       </tr>
     </tbody>
   </table>
@@ -88,41 +48,54 @@
   <table>
     <thead>
       <tr>
-        <th align="left" width="40%">Program</th>
-        <th align="left" width="40%">Description</th>
-        <th align="center" width="20%">Source File</th>
+        <th align="center" width="6%">#</th>
+        <th align="left" width="27%">Program</th>
+        <th align="left" width="42%">Description</th>
+        <th align="center" width="25%">Source File</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>Titanic Analysis (Part 1)</td>
-        <td>Parses Titanic dataset CSV to compute survival counts and percentages across genders and age categories (child, adult, senior).</td>
-        <td align="center">🧪 <a href="25_titanic_p1.c"><code>25_titanic_p1.c</code></a></td>
+        <td align="center">1</td>
+        <td>Memory Address Inspector</td>
+        <td>Prints memory addresses (<code>%p</code>) of scalar variables and contiguous array elements.</td>
+        <td align="center">🧪 <a href="01_lab_find_add.c"><code>01_lab_find_add.c</code></a></td>
       </tr>
       <tr>
-        <td>Titanic Age Grouping (Part 2)</td>
-        <td>Processes Titanic CSV and classifies passengers into age groups, exporting the categorized data to <code>titanic_1.csv</code>.</td>
-        <td align="center">🧪 <a href="26_titanic_p2.c"><code>26_titanic_p2.c</code></a></td>
+        <td align="center">2</td>
+        <td>Student Struct Array</td>
+        <td>Reads 10 student records (<code>roll</code>, <code>name</code>, <code>cgpa</code>) from <code>input.txt</code> into a global <code>Student</code> array.</td>
+        <td align="center">🧪 <a href="02_student_struct.c"><code>02_student_struct.c</code></a></td>
       </tr>
       <tr>
-        <td>Titanic Comprehensive Analysis (Part 3)</td>
-        <td>Performs statistical survival analysis across gender, passenger class (1/2/3), and age group categories from <code>titanic_1.csv</code>.</td>
-        <td align="center">🧪 <a href="27_titanic_p3.c"><code>27_titanic_p3.c</code></a></td>
+        <td align="center">3</td>
+        <td>Student Struct Pointers</td>
+        <td>Passes <code>Student *</code> pointers to <code>add_student()</code> and <code>get_student()</code> using <code>ptr-&gt;</code> access.</td>
+        <td align="center">🧪 <a href="03_student_struct_ptr.c"><code>03_student_struct_ptr.c</code></a></td>
       </tr>
       <tr>
-        <td>Dynamic 2D Matrix</td>
-        <td>Allocates memory dynamically for a 2D matrix using double pointers (<code>malloc</code>), populates elements via pointer arithmetic, and frees allocated memory.</td>
-        <td align="center">🧪 <a href="28_matrix.c"><code>28_matrix.c</code></a></td>
+        <td align="center">4</td>
+        <td>Linked Student Records</td>
+        <td>Reads records from <code>data/student_input.txt</code>, chains <code>struct Student *next</code> links, and traverses the list.</td>
+        <td align="center">🧪 <a href="04_link_list_student.c"><code>04_link_list_student.c</code></a></td>
       </tr>
       <tr>
-        <td>BMP Grayscale Converter</td>
-        <td>Reads a 24-bit BMP image, converts each pixel to grayscale using weighted RGB formula (0.299R + 0.587G + 0.114B), and writes the result to a new BMP file.</td>
-        <td align="center">🧪 <a href="29_grayscale.c"><code>29_grayscale.c</code></a></td>
+        <td align="center">5</td>
+        <td>Basic Linked List</td>
+        <td>Manually links three stack-allocated <code>Student</code> structs (<code>a -&gt; b -&gt; c -&gt; NULL</code>) and prints node addresses.</td>
+        <td align="center">🧪 <a href="05_link_list_basic.c"><code>05_link_list_basic.c</code></a></td>
       </tr>
       <tr>
-        <td>Student Roster App</td>
-        <td>Menu-driven student management system using structs and pointers — supports adding students, displaying roster, searching by ID, and finding the top scorer.</td>
-        <td align="center">🧪 <a href="30_student_app.c"><code>30_student_app.c</code></a></td>
+        <td align="center">6</td>
+        <td>Linked List Insert &amp; Delete</td>
+        <td>Heap-allocated singly linked list with <code>insertAtHead</code>, <code>insertAtTail</code>, <code>insertAtPosition</code>, <code>deleteNode</code>, and <code>deleteList</code> reading from <code>data/input.txt</code>.</td>
+        <td align="center">🧪 <a href="06_link_insert_delete.c"><code>06_link_insert_delete.c</code></a></td>
+      </tr>
+      <tr>
+        <td align="center">7</td>
+        <td>Recursive Factorial</td>
+        <td>Computes <code>n!</code> using a recursive <code>factorial(int n)</code> function.</td>
+        <td align="center">🧪 <a href="07_factorial.c"><code>07_factorial.c</code></a></td>
       </tr>
     </tbody>
   </table>
@@ -130,11 +103,25 @@
 
 <br>
 
-<details>
-  <summary><b>📌 PREVIOUS PROGRAMS</b></summary>
+<details open>
+  <summary><b>📁 DATA &amp; SCHEDULE FILES</b></summary>
   <br>
-  <ul>
-    <li><a href="01_lab_find_add.c">01 Swapping with Temp</a></li>
-  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th align="left" width="35%">Item</th>
+        <th align="left" width="65%">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>📁 <a href="data/"><code>data/</code></a></td>
+        <td>Input and output files (<code>input.txt</code>, <code>student_input.txt</code>, <code>student_output.bin</code>)</td>
+      </tr>
+      <tr>
+        <td>📝 <a href="robots.txt"><code>robots.txt</code></a></td>
+        <td>Chronological log of lab session dates</td>
+      </tr>
+    </tbody>
+  </table>
 </details>
- 
