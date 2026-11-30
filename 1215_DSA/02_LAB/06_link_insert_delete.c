@@ -26,15 +26,11 @@ int main(){
         scanf(" %d", &value);
         head = insertAtTail(head, value);
     }
-    // sohih printlist
     printList(head);
-    //insert korar por printlist
     head = insertAtPosition(head, 100, 1);
     printList(head);
-    // node delete korar por printlist
     head = deleteNode(head, 10);
     printList(head);
-    // shob delete korar por printlist
     deleteList(head);
     head = NULL;
     printList(head);
