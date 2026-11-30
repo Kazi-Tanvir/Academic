@@ -114,7 +114,7 @@
       </tr>
       <tr>
         <td>Swing GUI Account Manager</td>
-        <td>Event-driven <code>JFrame</code> desktop form (<code>AccountManagementSwing</code>) with action buttons</td>
+        <td>Event-driven <code>JFrame</code> desktop form (<code>AccountManagement_UI_v2</code>) with action buttons</td>
         <td align="center">🧪 <a href="02_WEEK/AccountManagement_UI_v2.java"><code>AccountManagement_UI_v2.java</code></a></td>
       </tr>
     </tbody>

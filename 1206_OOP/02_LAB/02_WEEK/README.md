@@ -57,7 +57,7 @@
       <tr>
         <td align="center">4</td>
         <td>🖥️ <a href="AccountManagement_UI_v2.java"><code>AccountManagement_UI_v2.java</code></a></td>
-        <td>Desktop Swing window (<code>AccountManagementSwing</code>) with <code>JFrame</code>, text fields, and button event listeners</td>
+        <td>Desktop Swing window (<code>AccountManagement_UI_v2</code>) with <code>JFrame</code>, text fields, and button event listeners</td>
       </tr>
     </tbody>
   </table>

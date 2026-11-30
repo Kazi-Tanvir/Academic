@@ -3,7 +3,7 @@ package week2;
 import javax.swing.*;
 import java.awt.GridLayout;
 
-public class AccountManagementSwing {
+public class AccountManagement_UI_v2 {
     // Object reference accessible by button actions
     private static BankAccount account;
 

@@ -211,43 +211,43 @@
         <td align="center">28</td>
         <td>📁 <a href="28_generics/"><code>28_generics/</code></a></td>
         <td><code>Box.java</code>, <code>Product.java</code>, <code>Main.java</code></td>
-        <td>Java Generics (<code>&lt;T, U&gt;</code>)</td>
-        <td align="center"><code>🚧 WIP</code></td>
+        <td>Java Generics (<code>&lt;T&gt;</code>, <code>&lt;T, U&gt;</code>)</td>
+        <td align="center"><code>✅ Done</code></td>
       </tr>
       <tr>
         <td align="center">29</td>
         <td>📁 <a href="29_hashmaps/"><code>29_hashmaps/</code></a></td>
         <td><code>Main.java</code></td>
         <td><code>HashMap</code> Collections</td>
-        <td align="center"><code>⏳ Planned</code></td>
+        <td align="center"><code>✅ Done</code></td>
       </tr>
       <tr>
         <td align="center">30</td>
         <td>📁 <a href="30_enums/"><code>30_enums/</code></a></td>
         <td><code>Main.java</code></td>
         <td>Enumerations (<code>enum</code>)</td>
-        <td align="center"><code>⏳ Planned</code></td>
+        <td align="center"><code>✅ Done</code></td>
       </tr>
       <tr>
         <td align="center">31</td>
         <td>📁 <a href="31_threading/"><code>31_threading/</code></a></td>
         <td><code>Main.java</code></td>
         <td>Single Threading</td>
-        <td align="center"><code>⏳ Planned</code></td>
+        <td align="center"><code>✅ Done</code></td>
       </tr>
       <tr>
         <td align="center">32</td>
         <td>📁 <a href="32_multi_threading/"><code>32_multi_threading/</code></a></td>
         <td><code>Main.java</code></td>
         <td>Multithreading</td>
-        <td align="center"><code>⏳ Planned</code></td>
+        <td align="center"><code>✅ Done</code></td>
       </tr>
       <tr>
         <td align="center">33</td>
         <td>📁 <a href="33_alarm_clock/"><code>33_alarm_clock/</code></a></td>
         <td><code>Main.java</code></td>
         <td>Alarm Clock Mini Project</td>
-        <td align="center"><code>⏳ Planned</code></td>
+        <td align="center"><code>✅ Done</code></td>
       </tr>
     </tbody>
   </table>
