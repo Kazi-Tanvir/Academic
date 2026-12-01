@@ -13,7 +13,7 @@ int main(){
 
     for (int i = 0; i < n; i++)
     {
-        printf("%d + ",fibonacci(i));
+        printf("%d : %d \n ", i, fibonacci(i));
     }
     printf("\n");
 
