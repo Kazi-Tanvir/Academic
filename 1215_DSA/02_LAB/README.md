@@ -32,8 +32,8 @@
         <td align="center"><code>23/11/2026</code></td>
       </tr>
       <tr>
-        <td>Session 4 (Lab 07)</td>
-        <td>Recursive Factorial Calculation</td>
+        <td>Session 4 (Labs 07–09)</td>
+        <td>Recursive Factorial, Fibonacci Sequence &amp; Binary Search</td>
         <td align="center"><code>30/11/2026</code></td>
       </tr>
     </tbody>

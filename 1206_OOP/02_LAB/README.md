@@ -29,7 +29,7 @@
       <tr>
         <td>Week 3</td>
         <td>Lab Exam 1 &amp; Lab Project 1 Submission (see <a href="../04_LAB_PROJECT/01_EXAM/"><code>04_LAB_PROJECT/01_EXAM/</code></a> &amp; <a href="../03_ASSIGNMENT/01_ASSIGNMENT/"><code>03_ASSIGNMENT/01_ASSIGNMENT/</code></a>)</td>
-        <td align="center"><code>23/11/2026</code></td>
+        <td align="center"><code>01/12/2026</code></td>
       </tr>
     </tbody>
   </table>
