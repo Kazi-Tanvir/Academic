@@ -10,7 +10,7 @@
             return getBalance()*annualInterestRate/100.0;
         }
 
-        public void showAnnualInterest(int enteredPin) {
+        public void showAnnualInterest() {
             if(checkPin(enteredPin)){
                 System.out.println("------ SAVINGS INTEREST ------");
                 System.out.println("Account Holder : " + getAccountHolderName());

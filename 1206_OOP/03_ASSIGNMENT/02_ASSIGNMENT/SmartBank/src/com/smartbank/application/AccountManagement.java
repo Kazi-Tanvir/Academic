@@ -1,6 +1,5 @@
 package com.smartbank.application;
 
-import com.smartbank.accounts.BankAccount;
 import com.smartbank.savings.SavingsAccount;
 import com.smartbank.accounts.AccountService;
 
@@ -38,6 +37,17 @@ public class AccountManagement {
         AccountService service = new AccountService();
         service.performInternalCheck(account1);
         service.performInternalCheck(account2);
+
+        System.out.println("\n===== REJECTED TRANSACTION TESTS =====");
+        account1.deposit(-500.0, pin1);                         
+        account1.deposit(25000.0, pin1);                        
+        account1.withdraw(6000.0, pin1);                        
+        account1.withdraw(12000.0, pin1);                      
+        account1.transfer(account2, 6000.0, pin1);             
+        account1.withdraw(500.0, pin1 == 9999 ? 1111 : 9999);   
+        System.out.println("Balance check after failed transactions:");
+        System.out.println(account1.accountHolderName": " + account1.getBalance(pin1));
+        System.out.println(account2.accountHolderName": " + account2.getBalance(pin2));
 
         int choice = -1;
         while (choice != 0) {
@@ -84,7 +94,8 @@ public class AccountManagement {
                     break;
                 }
                 case 4: {
-                    System.out.println("Balance: " + account1.getBalance(pin));
+                    double bal = account1.getBalance(pin);
+                    if(bal >= 0) System.out.println("Balance: " + bal);
                     break;
                 }
                 case 5: {
@@ -102,7 +113,7 @@ public class AccountManagement {
                     break;
                 }
                 case 8: {
-                    account1.showAnnualInterest(pin);
+                    account1.showAnnualInterest();
                     break;
                 }
             }

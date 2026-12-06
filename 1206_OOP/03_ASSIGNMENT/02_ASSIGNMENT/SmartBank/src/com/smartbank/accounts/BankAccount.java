@@ -16,26 +16,33 @@ public class BankAccount {
             System.out.println("Warning : minimum starting deposit should be $100. Starting balance set to $0.00 ");
             this.balance = 0.00;
         }
+
         this.gender = gender;
+
         if (gender.equalsIgnoreCase("Female")) {
             this.transactionLimit = 5000.0;
         } else {
             this.transactionLimit = 4500.0;
         }
+
         if (pin >= 1000 && pin <= 9999) {
             this.pin = pin;
         } else{
-            System.out.println("Warning: pin must be a 4 digit number, Defaulting to 1000");
+            System.out.println("Warning: pin must be a 4 digit number");
+            System.out.println("Defaulting pin to 1000")
             this.pin = 1000;
         }
+
         this.accountHolderName = accountHolderName;
-        this.accountNumber = accountNumber;
         if (accountNumber == null || accountNumber.isBlank()) {
             System.out.println("Warning: account number cannot be blank");
         }
+
+        this.accountNumber = accountNumber;
         if (accountHolderName == null || accountHolderName.isBlank()) {
             System.out.println("Warning: account holder name cannot be blank");
         }
+
         this.annualInterestRate = annualInterestRate;
     }
 
@@ -45,8 +52,10 @@ public class BankAccount {
 
 
     private void addRecord(String type, double amount) {
-        history[recordCount] = new TransactionRecord(type, amount, balance);
-        recordCount++;
+        if(recordCount <50){
+            history[recordCount] = new TransactionRecord(type, amount, balance);
+            recordCount++;
+        } 
     }
 
     public String getAccountSummary(int enteredPin) {
@@ -123,6 +132,7 @@ public class BankAccount {
         if(oldPin == pin){
             if (newPin >= 1000 && newPin <= 9999) {
                 pin = newPin;
+                System.out.println("Success: PIN updated.");
             } else{
                 System.out.println("Warning: pin must be a 4 digit number");
             }
