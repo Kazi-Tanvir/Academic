@@ -1,0 +1,7 @@
+1. its private due to the security concerns as nobody should be able to access from the outside no matter what and we use authentication right inside the functions in the bankaccount java for verification
+2. because there is a limit on what the deposit functions can do it and mainly it has to be a authorized person to actually deposit
+3. savings is from a differnt package from BankAccount but it still can access protected method from BankAccount as it inherits from the BankAccount but access modifier cannot do it as it doesnt inherit the BankAccount
+4. if it doesnt update both of them simultaneously then the money may be lost or it will become hard to actually implement the changes 
+5. public field gives full control over data but public method only gives the value and the public method can authentticate, validate or reject changes to the variable entirely if its out of customer specification
+6. it would be a breach of the receivers privacy as anyone might misuse the PIN 
+7. encapsualtion hides data and expose them via controlled operations only and access modifier are used in java to implement this encapsulation .encapsualtion specifies who can access or update which data for security purposes and it make sure that users data is not exposed to anyone outside .

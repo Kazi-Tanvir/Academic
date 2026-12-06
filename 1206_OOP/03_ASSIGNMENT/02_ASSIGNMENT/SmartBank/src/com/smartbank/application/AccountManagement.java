@@ -1,52 +1,72 @@
 package com.smartbank.application;
 
-import com.smartbank.savings.SavingsAccount;
 import com.smartbank.accounts.AccountService;
+import com.smartbank.savings.SavingsAccount;
 
 import java.util.Scanner;
 
 public class AccountManagement {
     static Scanner scanner = new Scanner(System.in);
 
+    static SavingsAccount findAccount(SavingsAccount[] accounts, int count, String accountNumber) {
+        for (int i = 0; i < count; i++) {
+            if (accounts[i].getAccountNumber().equals(accountNumber)) {
+                return accounts[i];
+            }
+        }
+        return null;
+    }
+
     public static void main(String[] args) {
-        System.out.print("Set PIN for account 1 (4 digits): ");
-        int pin1 = scanner.nextInt();
-        System.out.print("Set PIN for account 2 (4 digits): ");
-        int pin2 = scanner.nextInt();
+        SavingsAccount[] accounts = new SavingsAccount[20];
+        int accountCount = 0;
 
-        SavingsAccount account1 = new SavingsAccount("1001", "Maryam Saeed", "Female", 10000.0, pin1, 5.0);
-        SavingsAccount account2 = new SavingsAccount("1002", "Khaled", "Male", 50000.0, pin2, 5.0);
+        while (true) {
+            System.out.println("\n1. Create new account");
+            System.out.println("2. Continue to banking menu");
+            System.out.print("Enter your choice: ");
+            int setupChoice = scanner.nextInt();
+            scanner.nextLine();
 
+            if (setupChoice == 1) {
+                if (accountCount >= accounts.length) {
+                    System.out.println("Error: Account storage is full.");
+                    continue;
+                }
+                System.out.print("Account number: ");
+                String accNum = scanner.nextLine();
+                if (findAccount(accounts, accountCount, accNum) != null) {
+                    System.out.println("Error: Account number already exists.");
+                    continue;
+                }
+                System.out.print("Account holder name: ");
+                String name = scanner.nextLine();
+                System.out.print("Gender: ");
+                String gender = scanner.nextLine();
+                System.out.print("Starting deposit: ");
+                double deposit = scanner.nextDouble();
+                System.out.print("Set 4-digit PIN: ");
+                int pin = scanner.nextInt();
+                scanner.nextLine();
 
-
-        System.out.println(account1.getAccountSummary(pin1));
-        System.out.println();
-        System.out.println(account2.getAccountSummary(pin2));
-
-        account1.deposit(3500.0, pin1);
-        account1.withdraw(1500.0, pin1);
-        account1.transfer(account2, 2000.0, pin1);
-
-        System.out.println(account1.getBalance(pin1));
-        System.out.println(account2.getBalance(pin2));
-
-        account1.printMiniStatement(pin1);
-        account2.printMiniStatement(pin2);
+                accounts[accountCount] = new SavingsAccount(accNum, name, gender, deposit, pin, 5.0);
+                accountCount++;
+                System.out.println("Account created successfully.");
+            } else if (setupChoice == 2) {
+                if (accountCount == 0) {
+                    System.out.println("Error: No accounts found. Please create an account first.");
+                } else {
+                    break;
+                }
+            } else {
+                System.out.println("Invalid choice.");
+            }
+        }
 
         AccountService service = new AccountService();
-        service.performInternalCheck(account1);
-        service.performInternalCheck(account2);
-
-        System.out.println("\n===== REJECTED TRANSACTION TESTS =====");
-        account1.deposit(-500.0, pin1);                         
-        account1.deposit(25000.0, pin1);                        
-        account1.withdraw(6000.0, pin1);                        
-        account1.withdraw(12000.0, pin1);                      
-        account1.transfer(account2, 6000.0, pin1);             
-        account1.withdraw(500.0, pin1 == 9999 ? 1111 : 9999);   
-        System.out.println("Balance check after failed transactions:");
-        System.out.println(account1.getAccountHolderName()+ ": " + account1.getBalance(pin1));
-        System.out.println(account2.getAccountHolderName()+ ": " + account2.getBalance(pin2));
+        for (int i = 0; i < accountCount; i++) {
+            service.performInternalCheck(accounts[i]);
+        }
 
         int choice = -1;
         while (choice != 0) {
@@ -62,6 +82,7 @@ public class AccountManagement {
             System.out.println("0. Exit");
             System.out.print("Enter your choice: ");
             choice = scanner.nextInt();
+            scanner.nextLine();
 
             if (choice == 0) {
                 break;
@@ -70,49 +91,67 @@ public class AccountManagement {
                 System.out.println("Invalid choice.");
                 continue;
             }
-            System.out.print("Enter PIN: ");
-            int pin = scanner.nextInt();
+
+            System.out.print("Enter account number: ");
+            String accNum = scanner.nextLine();
+            SavingsAccount current = findAccount(accounts, accountCount, accNum);
+            if (current == null) {
+                System.out.println("Error: Account not found.");
+                continue;
+            }
+
+            int pin = 0;
+            if (choice != 8) {
+                System.out.print("Enter PIN: ");
+                pin = scanner.nextInt();
+            }
 
             switch (choice) {
                 case 1: {
                     System.out.print("Enter amount to deposit: ");
                     double amount = scanner.nextDouble();
-                    account1.deposit(amount, pin);
+                    current.deposit(amount, pin);
                     break;
                 }
                 case 2: {
                     System.out.print("Enter amount to withdraw: ");
                     double amount = scanner.nextDouble();
-                    account1.withdraw(amount, pin);
+                    current.withdraw(amount, pin);
                     break;
                 }
                 case 3: {
+                    scanner.nextLine();
+                    System.out.print("Enter receiver account number: ");
+                    String recvNum = scanner.nextLine();
+                    SavingsAccount receiver = findAccount(accounts, accountCount, recvNum);
                     System.out.print("Enter amount to transfer: ");
                     double amount = scanner.nextDouble();
-                    account1.transfer(account2, amount, pin);
+                    current.transfer(receiver, amount, pin);
                     break;
                 }
                 case 4: {
-                    double bal = account1.getBalance(pin);
-                    if(bal >= 0) System.out.println("Balance: " + bal);
+                    double bal = current.getBalance(pin);
+                    if (bal >= 0) {
+                        System.out.println("Balance: " + bal);
+                    }
                     break;
                 }
                 case 5: {
-                    System.out.println(account1.getAccountSummary(pin));
+                    System.out.println(current.getAccountSummary(pin));
                     break;
                 }
                 case 6: {
                     System.out.print("Enter new PIN: ");
                     int newPin = scanner.nextInt();
-                    account1.changePin(pin, newPin);
+                    current.changePin(pin, newPin);
                     break;
                 }
                 case 7: {
-                    account1.printMiniStatement(pin);
+                    current.printMiniStatement(pin);
                     break;
                 }
                 case 8: {
-                    account1.showAnnualInterest();
+                    current.showAnnualInterest();
                     break;
                 }
             }
