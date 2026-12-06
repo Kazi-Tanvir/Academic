@@ -9,366 +9,428 @@ static void check(int ok, const char *what) {           /* tiny replacement for 
 }
 #define CHECK(c) check((c), #c)
 
-static void swap(int *x, int *y) { int t = *x; *x = *y; *y = t; }
+static void swap(int *left, int *right) {
+    int temporary = *left;
+    *left = *right;
+    *right = temporary;
+}
 
 /* ======================= SINGLY LINKED LIST =======================
    Every function RETURNS THE (possibly new) head, so you never need Node**.
-   Pattern for almost everything: walk with  save (trailing)  and  ptr (leading).
+   Pattern for almost everything: use previous (behind) and current (ahead).
 */
 typedef struct Node {
-    int info;
-    struct Node *link;
+    int data;
+    struct Node *next;
 } Node;
 
-Node *newNode(int item) {
-    Node *nn = (Node *)malloc(sizeof(Node));
-    nn->info = item;
-    nn->link = NULL;
-    return nn;
+Node *newNode(int value) {
+    Node *new_node = (Node *)malloc(sizeof(Node));
+    new_node->data = value;
+    new_node->next = NULL;
+    return new_node;
 }
 
-Node *appendNode(Node *start, int item) {          /* Create_List (add at end) */
-    Node *nn = newNode(item), *p;
-    if (start == NULL) return nn;                  /* empty list -> new node is head */
-    p = start;
-    while (p->link != NULL) p = p->link;           /* stop AT the last node */
-    p->link = nn;
+Node *appendNode(Node *start, int value) {          /* Create_List (add at end) */
+    Node *new_node = newNode(value), *current;
+    if (start == NULL) return new_node;                  /* empty list -> new node is head */
+    current = start;
+    while (current->next != NULL) current = current->next; /* stop AT the last node */
+    current->next = new_node;
     return start;
 }
 
 void traverse(Node *start) {
-    Node *ptr;
-    for (ptr = start; ptr != NULL; ptr = ptr->link) printf("%d ", ptr->info);
+    Node *current;
+    for (current = start; current != NULL; current = current->next)
+        printf("%d ", current->data);
     printf("\n");
 }
 
 int countNodes(Node *start) {
-    int num = 0;
-    Node *ptr;
-    for (ptr = start; ptr != NULL; ptr = ptr->link) num++;
-    return num;
+    int node_count = 0;
+    Node *current;
+    for (current = start; current != NULL; current = current->next) node_count++;
+    return node_count;
 }
 
-Node *searchUnsorted(Node *start, int item) {      /* returns node or NULL */
-    Node *ptr;
-    for (ptr = start; ptr != NULL; ptr = ptr->link)
-        if (ptr->info == item) return ptr;
+Node *searchUnsorted(Node *start, int target_value) { /* returns node or NULL */
+    Node *current;
+    for (current = start; current != NULL; current = current->next)
+        if (current->data == target_value) return current;
     return NULL;
 }
 
-Node *searchSorted(Node *start, int item) {        /* ascending list, stop early */
-    Node *ptr;
-    for (ptr = start; ptr != NULL; ptr = ptr->link) {
-        if (ptr->info == item) return ptr;
-        if (item < ptr->info) return NULL;         /* already passed where it would be */
+Node *searchSorted(Node *start, int target_value) { /* ascending list, stop early */
+    Node *current;
+    for (current = start; current != NULL; current = current->next) {
+        if (current->data == target_value) return current;
+        if (target_value < current->data) return NULL; /* already passed where it would be */
     }
     return NULL;
 }
 
-Node *insertBegin(Node *start, int item) {
-    Node *nn = newNode(item);
-    nn->link = start;
-    return nn;                                     /* new node is the new head */
+Node *insertBegin(Node *start, int value) {
+    Node *new_node = newNode(value);
+    new_node->next = start;
+    return new_node;                               /* new node is the new head */
 }
 
-Node *insertBefore(Node *start, int item, int given) {   /* insert before node holding 'given' */
-    Node *save, *ptr, *nn;
+Node *insertBefore(Node *start, int value, int target_value) { /* insert before target node */
+    Node *previous, *current, *new_node;
     if (start == NULL) return start;
-    if (start->info == given) return insertBegin(start, item);
-    save = start;
-    ptr = start->link;
-    while (ptr != NULL && ptr->info != given) { save = ptr; ptr = ptr->link; }
-    if (ptr == NULL) { printf("Given item is not in the list\n"); return start; }
-    nn = newNode(item);
-    nn->link = ptr;
-    save->link = nn;
+    if (start->data == target_value) return insertBegin(start, value);
+    previous = start;
+    current = start->next;
+    while (current != NULL && current->data != target_value) {
+        previous = current;
+        current = current->next;
+    }
+    if (current == NULL) { printf("Given item is not in the list\n"); return start; }
+    new_node = newNode(value);
+    new_node->next = current;
+    previous->next = new_node;
     return start;
 }
 
-Node *insertAtLoc(Node *start, int item, int loc) {      /* loc is 1-based: new node becomes #loc */
-    Node *save, *nn;
-    int count = 1;
-    if (loc <= 1 || start == NULL) return insertBegin(start, item);
-    save = start;
-    while (save->link != NULL && count + 1 < loc) { save = save->link; count++; }
-    nn = newNode(item);
-    nn->link = save->link;
-    save->link = nn;
+Node *insertAtLoc(Node *start, int value, int location) { /* location is 1-based */
+    Node *previous, *new_node;
+    int current_location = 1;
+    if (location <= 1 || start == NULL) return insertBegin(start, value);
+    previous = start;
+    while (previous->next != NULL && current_location + 1 < location) {
+        previous = previous->next;
+        current_location++;
+    }
+    new_node = newNode(value);
+    new_node->next = previous->next;
+    previous->next = new_node;
     return start;
 }
 
-Node *insertSorted(Node *start, int item) {              /* list is ascending */
-    Node *save, *nn;
-    if (start == NULL || item < start->info) return insertBegin(start, item);
-    save = start;
-    while (save->link != NULL && save->link->info < item) save = save->link;
-    nn = newNode(item);
-    nn->link = save->link;
-    save->link = nn;
+Node *insertSorted(Node *start, int value) { /* list is ascending */
+    Node *previous, *new_node;
+    if (start == NULL || value < start->data) return insertBegin(start, value);
+    previous = start;
+    while (previous->next != NULL && previous->next->data < value)
+        previous = previous->next;
+    new_node = newNode(value);
+    new_node->next = previous->next;
+    previous->next = new_node;
     return start;
 }
 
 Node *deleteFirst(Node *start) {
-    Node *tmp;
+    Node *node_to_delete;
     if (start == NULL) return start;
-    tmp = start;
-    start = start->link;
-    free(tmp);
+    node_to_delete = start;
+    start = start->next;
+    free(node_to_delete);
     return start;
 }
 
-Node *deleteLoc(Node *start, int loc) {                  /* loc is 1-based */
-    Node *save, *ptr;
-    int count = 1;
+Node *deleteLoc(Node *start, int location) { /* location is 1-based */
+    Node *previous, *node_to_delete;
+    int current_location = 1;
     if (start == NULL) return start;
-    if (loc == 1) return deleteFirst(start);
-    save = start;
-    while (save->link != NULL && count + 1 < loc) { save = save->link; count++; }
-    ptr = save->link;                                    /* node to delete */
-    if (ptr == NULL) { printf("Location not found\n"); return start; }
-    save->link = ptr->link;                              /* NOTE: slide has a typo here */
-    free(ptr);
+    if (location == 1) return deleteFirst(start);
+    previous = start;
+    while (previous->next != NULL && current_location + 1 < location) {
+        previous = previous->next;
+        current_location++;
+    }
+    node_to_delete = previous->next;
+    if (node_to_delete == NULL) { printf("Location not found\n"); return start; }
+    previous->next = node_to_delete->next;
+    free(node_to_delete);
     return start;
 }
 
-Node *deleteValue(Node *start, int item) {
-    Node *save, *ptr;
+Node *deleteValue(Node *start, int target_value) {
+    Node *previous, *node_to_delete;
     if (start == NULL) return start;
-    if (start->info == item) return deleteFirst(start);
-    save = start;
-    ptr = start->link;
-    while (ptr != NULL && ptr->info != item) { save = ptr; ptr = ptr->link; }
-    if (ptr == NULL) { printf("Item not in the list\n"); return start; }
-    save->link = ptr->link;
-    free(ptr);
+    if (start->data == target_value) return deleteFirst(start);
+    previous = start;
+    node_to_delete = start->next;
+    while (node_to_delete != NULL && node_to_delete->data != target_value) {
+        previous = node_to_delete;
+        node_to_delete = node_to_delete->next;
+    }
+    if (node_to_delete == NULL) { printf("Item not in the list\n"); return start; }
+    previous->next = node_to_delete->next;
+    free(node_to_delete);
     return start;
 }
 
 /* ======================= BASIC SORTS (0-based arrays) ======================= */
 
-void bubbleSort(int a[], int n) {
-    int i, j, swapped;
-    for (i = 0; i < n - 1; i++) {
-        swapped = 0;
-        for (j = 0; j < n - 1 - i; j++)                  /* last i items already in place */
-            if (a[j] > a[j + 1]) { swap(&a[j], &a[j + 1]); swapped = 1; }
-        if (!swapped) break;                             /* no swaps -> sorted (best case O(n)) */
+void bubbleSort(int values[], int size) {
+    int pass, position, has_swapped;
+    for (pass = 0; pass < size - 1; pass++) {
+        has_swapped = 0;
+        for (position = 0; position < size - 1 - pass; position++)
+            if (values[position] > values[position + 1]) {
+                swap(&values[position], &values[position + 1]);
+                has_swapped = 1;
+            }
+        if (!has_swapped) break;
     }
 }
 
-void selectionSort(int a[], int n) {
-    int i, j, mn;
-    for (i = 0; i < n - 1; i++) {
-        mn = i;
-        for (j = i + 1; j < n; j++)
-            if (a[j] < a[mn]) mn = j;
-        swap(&a[i], &a[mn]);
+void selectionSort(int values[], int size) {
+    int sorted_end, scan, minimum_index;
+    for (sorted_end = 0; sorted_end < size - 1; sorted_end++) {
+        minimum_index = sorted_end;
+        for (scan = sorted_end + 1; scan < size; scan++)
+            if (values[scan] < values[minimum_index])
+                minimum_index = scan;
+        swap(&values[sorted_end], &values[minimum_index]);
     }
 }
 
-void insertionSort(int a[], int n) {
-    int i, j, key;
-    for (j = 1; j < n; j++) {
-        key = a[j];
-        i = j - 1;
-        while (i >= 0 && a[i] > key) { a[i + 1] = a[i]; i--; }   /* shift right */
-        a[i + 1] = key;
+void insertionSort(int values[], int size) {
+    int sorted_index, insert_index, key;
+    for (insert_index = 1; insert_index < size; insert_index++) {
+        key = values[insert_index];
+        sorted_index = insert_index - 1;
+        while (sorted_index >= 0 && values[sorted_index] > key) {
+            values[sorted_index + 1] = values[sorted_index];
+            sorted_index--;
+        }
+        values[sorted_index + 1] = key;
     }
 }
 
 /* ======================= MERGE SORT ======================= */
 
-void mergeHalves(int a[], int tmp[], int l, int m, int r) {      /* [l..m] and [m+1..r] sorted */
-    int i = l, j = m + 1, k = l;
-    while (i <= m && j <= r) tmp[k++] = (a[i] <= a[j]) ? a[i++] : a[j++];   /* <= keeps it stable */
-    while (i <= m) tmp[k++] = a[i++];
-    while (j <= r) tmp[k++] = a[j++];
-    for (k = l; k <= r; k++) a[k] = tmp[k];                      /* copy back */
+void mergeHalves(int values[], int temporary[], int left_start, int middle, int right_end) {
+    int left_index = left_start, right_index = middle + 1, output_index = left_start;
+    while (left_index <= middle && right_index <= right_end)
+        temporary[output_index++] = (values[left_index] <= values[right_index])
+            ? values[left_index++] : values[right_index++];
+    while (left_index <= middle) temporary[output_index++] = values[left_index++];
+    while (right_index <= right_end) temporary[output_index++] = values[right_index++];
+    for (output_index = left_start; output_index <= right_end; output_index++)
+        values[output_index] = temporary[output_index];
 }
 
-void msort(int a[], int tmp[], int l, int r) {
-    if (l < r) {
-        int m = (l + r) / 2;
-        msort(a, tmp, l, m);
-        msort(a, tmp, m + 1, r);
-        mergeHalves(a, tmp, l, m, r);
+void msort(int values[], int temporary[], int left_start, int right_end) {
+    if (left_start < right_end) {
+        int middle = left_start + (right_end - left_start) / 2;
+        msort(values, temporary, left_start, middle);
+        msort(values, temporary, middle + 1, right_end);
+        mergeHalves(values, temporary, left_start, middle, right_end);
     }
 }
 
-void mergeSort(int a[], int n) {
-    int *tmp;
-    if (n < 2) return;
-    tmp = (int *)malloc(n * sizeof(int));
-    msort(a, tmp, 0, n - 1);
-    free(tmp);
+void mergeSort(int values[], int size) {
+    int *temporary;
+    if (size < 2) return;
+    temporary = (int *)malloc(size * sizeof(int));
+    msort(values, temporary, 0, size - 1);
+    free(temporary);
 }
 
 /* ======================= QUICKSORT ======================= */
 
 /* Version 1: last element as pivot (Cormen / Lecture-3 slides) */
-int partitionLast(int a[], int p, int r) {
-    int x = a[r], i = p - 1, j;
-    for (j = p; j < r; j++)
-        if (a[j] <= x) { i++; swap(&a[i], &a[j]); }
-    swap(&a[i + 1], &a[r]);
-    return i + 1;
+int partitionLast(int values[], int low, int high) {
+    int pivot_value = values[high], smaller_count = low - 1, scan;
+    for (scan = low; scan < high; scan++)
+        if (values[scan] <= pivot_value) {
+            smaller_count++;
+            swap(&values[smaller_count], &values[scan]);
+        }
+    swap(&values[smaller_count + 1], &values[high]);
+    return smaller_count + 1;
 }
 
-void quickSort(int a[], int p, int r) {
-    if (p < r) {
-        int q = partitionLast(a, p, r);
-        quickSort(a, p, q - 1);
-        quickSort(a, q + 1, r);
+void quickSort(int values[], int low, int high) {
+    if (low < high) {
+        int pivot_index = partitionLast(values, low, high);
+        quickSort(values, low, pivot_index - 1);
+        quickSort(values, pivot_index + 1, high);
     }
 }
 
 /* Randomized: swap a random element into the pivot spot, then partition as usual */
-void randQuickSort(int a[], int p, int r) {
-    if (p < r) {
-        int q;
-        swap(&a[p + rand() % (r - p + 1)], &a[r]);
-        q = partitionLast(a, p, r);
-        randQuickSort(a, p, q - 1);
-        randQuickSort(a, q + 1, r);
+void randQuickSort(int values[], int low, int high) {
+    if (low < high) {
+        int pivot_index;
+        swap(&values[low + rand() % (high - low + 1)], &values[high]);
+        pivot_index = partitionLast(values, low, high);
+        randQuickSort(values, low, pivot_index - 1);
+        randQuickSort(values, pivot_index + 1, high);
     }
 }
 
 /* Version 2: first element as pivot, two pointers moving inward (34-quicksort slides).
-   The slide's loops use "l < r" and FAIL on e.g. {1,2}; "l <= r" below is the safe form. */
-int partitionFirst(int a[], int left, int right) {
-    int pivot = a[left], l = left + 1, r = right;
+   The slide's loops use left_scan < right_scan and FAIL on e.g. {1,2};
+   left_scan <= right_scan below is the safe form. */
+int partitionFirst(int values[], int left, int right) {
+    int pivot_value = values[left], left_scan = left + 1, right_scan = right;
     while (1) {
-        while (l <= r && a[l] < pivot) l++;
-        while (l <= r && a[r] >= pivot) r--;
-        if (l >= r) break;
-        swap(&a[l], &a[r]);
+        while (left_scan <= right_scan && values[left_scan] < pivot_value)
+            left_scan++;
+        while (left_scan <= right_scan && values[right_scan] >= pivot_value)
+            right_scan--;
+        if (left_scan >= right_scan) break;
+        swap(&values[left_scan], &values[right_scan]);
     }
-    swap(&a[left], &a[r]);
-    return r;
+    swap(&values[left], &values[right_scan]);
+    return right_scan;
 }
 
-void quickSort2(int a[], int left, int right) {
+void quickSort2(int values[], int left, int right) {
     if (left < right) {
-        int p = partitionFirst(a, left, right);
-        quickSort2(a, left, p - 1);
-        quickSort2(a, p + 1, right);
+        int pivot_index = partitionFirst(values, left, right);
+        quickSort2(values, left, pivot_index - 1);
+        quickSort2(values, pivot_index + 1, right);
     }
 }
 
 /* ======================= COUNTING SORT & RADIX SORT (non-negative ints) ======================= */
 
-int maxOf(int a[], int n) {
-    int i, mx = a[0];
-    for (i = 1; i < n; i++) if (a[i] > mx) mx = a[i];
-    return mx;
+int maxOf(int values[], int size) {
+    int index, maximum_value = values[0];
+    for (index = 1; index < size; index++)
+        if (values[index] > maximum_value) maximum_value = values[index];
+    return maximum_value;
 }
 
-void countingSort(int a[], int n) {
-    int i, j, k;
-    int *C, *B;
-    if (n == 0) return;
-    k = maxOf(a, n);
-    C = (int *)calloc(k + 1, sizeof(int));               /* calloc zero-fills */
-    B = (int *)malloc(n * sizeof(int));
-    for (j = 0; j < n; j++) C[a[j]]++;                   /* C[i] = how many equal i */
-    for (i = 1; i <= k; i++) C[i] += C[i - 1];           /* C[i] = how many <= i */
-    for (j = n - 1; j >= 0; j--) {                       /* go BACKWARDS -> stable */
-        B[C[a[j]] - 1] = a[j];                           /* -1 because we are 0-based */
-        C[a[j]]--;
+void countingSort(int values[], int size) {
+    int value, position, maximum_value;
+    int *frequency, *sorted_values;
+    if (size == 0) return;
+    maximum_value = maxOf(values, size);
+    frequency = (int *)calloc(maximum_value + 1, sizeof(int));
+    sorted_values = (int *)malloc(size * sizeof(int));
+    for (position = 0; position < size; position++)
+        frequency[values[position]]++;
+    for (value = 1; value <= maximum_value; value++)
+        frequency[value] += frequency[value - 1];
+    for (position = size - 1; position >= 0; position--) {
+        sorted_values[frequency[values[position]] - 1] = values[position];
+        frequency[values[position]]--;
     }
-    for (j = 0; j < n; j++) a[j] = B[j];
-    free(C);
-    free(B);
+    for (position = 0; position < size; position++)
+        values[position] = sorted_values[position];
+    free(frequency);
+    free(sorted_values);
 }
 
-void countByDigit(int a[], int n, int exp) {             /* stable counting sort on one digit */
-    int i, j, C[10] = {0};
-    int *B = (int *)malloc(n * sizeof(int));
-    for (j = 0; j < n; j++) C[(a[j] / exp) % 10]++;
-    for (i = 1; i < 10; i++) C[i] += C[i - 1];
-    for (j = n - 1; j >= 0; j--) B[--C[(a[j] / exp) % 10]] = a[j];
-    for (j = 0; j < n; j++) a[j] = B[j];
-    free(B);
+void countByDigit(int values[], int size, int place_value) {
+    int digit, position, frequency[10] = {0};
+    int *sorted_values = (int *)malloc(size * sizeof(int));
+    for (position = 0; position < size; position++)
+        frequency[(values[position] / place_value) % 10]++;
+    for (digit = 1; digit < 10; digit++)
+        frequency[digit] += frequency[digit - 1];
+    for (position = size - 1; position >= 0; position--) {
+        digit = (values[position] / place_value) % 10;
+        sorted_values[--frequency[digit]] = values[position];
+    }
+    for (position = 0; position < size; position++)
+        values[position] = sorted_values[position];
+    free(sorted_values);
 }
 
-void radixSort(int a[], int n) {                         /* LSD: units, tens, hundreds... */
-    int exp, mx;
-    if (n == 0) return;
-    mx = maxOf(a, n);
-    for (exp = 1; mx / exp > 0; exp *= 10) countByDigit(a, n, exp);
+void radixSort(int values[], int size) { /* LSD: units, tens, hundreds... */
+    int place_value, maximum_value;
+    if (size == 0) return;
+    maximum_value = maxOf(values, size);
+    for (place_value = 1; maximum_value / place_value > 0; place_value *= 10)
+        countByDigit(values, size, place_value);
 }
 
 /* ======================= BINARY SEARCH (sorted array) ======================= */
 
-int binarySearchRec(int a[], int first, int last, int x) {
-    if (last >= first) {
-        int mid = first + (last - first) / 2;            /* avoids overflow */
-        if (a[mid] == x) return mid;
-        if (a[mid] > x) return binarySearchRec(a, first, mid - 1, x);
-        return binarySearchRec(a, mid + 1, last, x);
+int binarySearchRec(int values[], int low, int high, int target) {
+    if (high >= low) {
+        int middle = low + (high - low) / 2;
+        if (values[middle] == target) return middle;
+        if (values[middle] > target)
+            return binarySearchRec(values, low, middle - 1, target);
+        return binarySearchRec(values, middle + 1, high, target);
     }
     return -1;
 }
 
-int binarySearchIter(int a[], int n, int x) {
-    int first = 0, last = n - 1, mid;
-    while (first <= last) {
-        mid = first + (last - first) / 2;
-        if (a[mid] == x) return mid;
-        if (a[mid] > x) last = mid - 1; else first = mid + 1;
+int binarySearchIter(int values[], int size, int target) {
+    int low = 0, high = size - 1, middle;
+    while (low <= high) {
+        middle = low + (high - low) / 2;
+        if (values[middle] == target) return middle;
+        if (values[middle] > target) high = middle - 1;
+        else low = middle + 1;
     }
     return -1;
 }
 
 /* ======================= SELF TESTS ======================= */
 
-static int listEquals(Node *s, const int want[], int n) {
-    int i = 0;
-    for (; s != NULL; s = s->link, i++)
-        if (i >= n || s->info != want[i]) return 0;
-    return i == n;
+static int listEquals(Node *start, const int expected[], int size) {
+    int index = 0;
+    for (; start != NULL; start = start->next, index++)
+        if (index >= size || start->data != expected[index]) return 0;
+    return index == size;
 }
 
-static void wrapQuick(int a[], int n)     { quickSort(a, 0, n - 1); }
-static void wrapRandQuick(int a[], int n) { randQuickSort(a, 0, n - 1); }
-static void wrapQuick2(int a[], int n)    { quickSort2(a, 0, n - 1); }
+static void wrapQuick(int values[], int size)     { quickSort(values, 0, size - 1); }
+static void wrapRandQuick(int values[], int size) { randQuickSort(values, 0, size - 1); }
+static void wrapQuick2(int values[], int size)    { quickSort2(values, 0, size - 1); }
 
-static int cmpInt(const void *x, const void *y) { return *(const int *)x - *(const int *)y; }
+static int cmpInt(const void *left, const void *right) {
+    return *(const int *)left - *(const int *)right;
+}
 
 static void testSort(const char *name, void (*f)(int[], int)) {
-    int t, i, n, a[30], want[30], before = failures;
-    for (t = 0; t < 2000; t++) {
-        n = rand() % 30;
-        for (i = 0; i < n; i++) want[i] = a[i] = rand() % 50;   /* duplicates on purpose */
-        qsort(want, n, sizeof(int), cmpInt);
-        f(a, n);
-        for (i = 0; i < n; i++)
-            if (a[i] != want[i]) { failures++; break; }
+    int test, index, size, values[30], expected[30], failures_before = failures;
+    for (test = 0; test < 2000; test++) {
+        size = rand() % 30;
+        for (index = 0; index < size; index++)
+            expected[index] = values[index] = rand() % 50;
+        qsort(expected, size, sizeof(int), cmpInt);
+        f(values, size);
+        for (index = 0; index < size; index++)
+            if (values[index] != expected[index]) { failures++; break; }
     }
-    printf("%-4s %s\n", failures == before ? "OK" : "FAIL", name);
+    printf("%-4s %s\n", failures == failures_before ? "OK" : "FAIL", name);
 }
 
 int main(void) {
-    Node *h = NULL, *s = NULL;
-    int i;
-    int init[] = {10, 22, 5, 12, 34};
-    int b[] = {6, 13, 14, 25, 33, 43, 51, 53, 64, 72, 84, 93, 95, 96, 97};
+    Node *head = NULL, *sorted_list = NULL;
+    int index;
+    int list_values[] = {10, 22, 5, 12, 34};
+    int search_values[] = {6, 13, 14, 25, 33, 43, 51, 53, 64, 72, 84, 93, 95, 96, 97};
 
     /* linked list */
-    for (i = 0; i < 5; i++) h = appendNode(h, init[i]);
-    { int w[] = {10, 22, 5, 12, 34}; CHECK(listEquals(h, w, 5) && countNodes(h) == 5); }
-    CHECK(searchUnsorted(h, 12) != NULL && searchUnsorted(h, 99) == NULL);
-    h = insertBegin(h, 1);     { int w[] = {1, 10, 22, 5, 12, 34};        CHECK(listEquals(h, w, 6)); }
-    h = insertBefore(h, 7, 5); { int w[] = {1, 10, 22, 7, 5, 12, 34};     CHECK(listEquals(h, w, 7)); }
-    h = insertBefore(h, 0, 1); CHECK(h->info == 0);
-    h = insertAtLoc(h, 99, 3); { int w[] = {0, 1, 99, 10, 22, 7, 5, 12, 34}; CHECK(listEquals(h, w, 9)); }
-    h = deleteLoc(h, 3);       { int w[] = {0, 1, 10, 22, 7, 5, 12, 34};  CHECK(listEquals(h, w, 8)); }
-    h = deleteValue(h, 7);     { int w[] = {0, 1, 10, 22, 5, 12, 34};     CHECK(listEquals(h, w, 7)); }
-    h = deleteFirst(h);        CHECK(h->info == 1);
-    { int ins[] = {40, 10, 30, 20, 50, 5};
-      for (i = 0; i < 6; i++) s = insertSorted(s, ins[i]); }
-    { int w[] = {5, 10, 20, 30, 40, 50}; CHECK(listEquals(s, w, 6)); }
-    CHECK(searchSorted(s, 30) != NULL && searchSorted(s, 6) == NULL);
+    for (index = 0; index < 5; index++)
+        head = appendNode(head, list_values[index]);
+    { int expected[] = {10, 22, 5, 12, 34};
+      CHECK(listEquals(head, expected, 5) && countNodes(head) == 5); }
+    CHECK(searchUnsorted(head, 12) != NULL && searchUnsorted(head, 99) == NULL);
+    head = insertBegin(head, 1);
+    { int expected[] = {1, 10, 22, 5, 12, 34}; CHECK(listEquals(head, expected, 6)); }
+    head = insertBefore(head, 7, 5);
+    { int expected[] = {1, 10, 22, 7, 5, 12, 34}; CHECK(listEquals(head, expected, 7)); }
+    head = insertBefore(head, 0, 1); CHECK(head->data == 0);
+    head = insertAtLoc(head, 99, 3);
+    { int expected[] = {0, 1, 99, 10, 22, 7, 5, 12, 34};
+      CHECK(listEquals(head, expected, 9)); }
+    head = deleteLoc(head, 3);
+    { int expected[] = {0, 1, 10, 22, 7, 5, 12, 34};
+      CHECK(listEquals(head, expected, 8)); }
+    head = deleteValue(head, 7);
+    { int expected[] = {0, 1, 10, 22, 5, 12, 34};
+      CHECK(listEquals(head, expected, 7)); }
+    head = deleteFirst(head); CHECK(head->data == 1);
+    { int insert_values[] = {40, 10, 30, 20, 50, 5};
+      for (index = 0; index < 6; index++)
+          sorted_list = insertSorted(sorted_list, insert_values[index]); }
+    { int expected[] = {5, 10, 20, 30, 40, 50};
+      CHECK(listEquals(sorted_list, expected, 6)); }
+    CHECK(searchSorted(sorted_list, 30) != NULL && searchSorted(sorted_list, 6) == NULL);
     printf("OK   linked list\n");
 
     /* sorts */
@@ -383,8 +445,10 @@ int main(void) {
     testSort("radix", radixSort);
 
     /* binary search */
-    CHECK(binarySearchRec(b, 0, 14, 84) == 10 && binarySearchIter(b, 15, 84) == 10);
-    CHECK(binarySearchRec(b, 0, 14, 7) == -1 && binarySearchIter(b, 15, 100) == -1);
+    CHECK(binarySearchRec(search_values, 0, 14, 84) == 10 &&
+          binarySearchIter(search_values, 15, 84) == 10);
+    CHECK(binarySearchRec(search_values, 0, 14, 7) == -1 &&
+          binarySearchIter(search_values, 15, 100) == -1);
     printf("OK   binary search\n");
     printf("%s\n", failures == 0 ? "All tests passed." : "Some tests FAILED.");
     return failures != 0;
