@@ -10,8 +10,6 @@ public class TransactionRecord {
         this.amount = amount;
         this.balance = balance;
     }
-
-
     public String history() {
         return  type+ " : " + amount + " : " + balance ;
     }

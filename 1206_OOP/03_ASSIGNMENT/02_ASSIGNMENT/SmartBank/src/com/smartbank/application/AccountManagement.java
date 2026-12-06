@@ -8,7 +8,6 @@ import java.util.Scanner;
 public class AccountManagement {
     static Scanner scanner = new Scanner(System.in);
 
-
     public static void main(String[] args) {
         System.out.print("Set PIN for account 1 (4 digits): ");
         int pin1 = scanner.nextInt();
@@ -46,8 +45,8 @@ public class AccountManagement {
         account1.transfer(account2, 6000.0, pin1);             
         account1.withdraw(500.0, pin1 == 9999 ? 1111 : 9999);   
         System.out.println("Balance check after failed transactions:");
-        System.out.println(account1.accountHolderName": " + account1.getBalance(pin1));
-        System.out.println(account2.accountHolderName": " + account2.getBalance(pin2));
+        System.out.println(account1.getAccountHolderName()+ ": " + account1.getBalance(pin1));
+        System.out.println(account2.getAccountHolderName()+ ": " + account2.getBalance(pin2));
 
         int choice = -1;
         while (choice != 0) {
@@ -118,10 +117,6 @@ public class AccountManagement {
                 }
             }
         }
-
-
         scanner.close();
     }
-
-
-    }
+}

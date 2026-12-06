@@ -29,7 +29,7 @@ public class BankAccount {
             this.pin = pin;
         } else{
             System.out.println("Warning: pin must be a 4 digit number");
-            System.out.println("Defaulting pin to 1000")
+            System.out.println("Defaulting pin to 1000");
             this.pin = 1000;
         }
 
@@ -182,6 +182,4 @@ public class BankAccount {
             return false;
         }
     }
-
-
 }
