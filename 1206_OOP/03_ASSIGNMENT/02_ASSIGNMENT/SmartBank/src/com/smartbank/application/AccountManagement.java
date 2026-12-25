@@ -21,6 +21,7 @@ public class AccountManagement {
         SavingsAccount[] accounts = new SavingsAccount[20];
         int accountCount = 0;
 
+
         while (true) {
             System.out.println("\n1. Create new account");
             System.out.println("2. Continue to banking menu");

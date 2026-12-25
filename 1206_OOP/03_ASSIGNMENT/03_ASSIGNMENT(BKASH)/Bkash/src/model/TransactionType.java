@@ -1,0 +1,5 @@
+package model;
+
+public enum TransactionType {
+    SEND_MONEY, CASH_OUT, BKASH_TO_BANK, ADD_MONEY, CASH_IN, MOBILE_RECHARGE, MERCHANT_PAYMENT, PAY_BILL, EDUCATION_FEE;
+}
