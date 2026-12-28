@@ -15,7 +15,10 @@
               "state": {
                 "file": "1206_OOP/05_PRACTICE/01_BRO_CODE/02_OOP/OOP BRO 08 - method overriding.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "OOP BRO 08 - method overriding"

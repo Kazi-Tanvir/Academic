@@ -1,7 +1,10 @@
 package ui;
 
+import model.Account;
 import model.Gender;
+import model.User;
 import service.*;
+import model.AgentAccount;
 
 import java.util.Scanner;
 
@@ -10,6 +13,11 @@ public class MainMenu {
     private final UserRepository repository = new UserRepository();
     private final AuthService auth = new AuthService(repository, new OtpService());
     private final DashboardMenu dashboard = new DashboardMenu(scanner, repository);
+
+    public MainMenu() {
+        repository.save(new AgentAccount(new User("Demo Agent", "01900000000",
+                "1234567890", Gender.MALE, "12345")));
+    }
 
     private String ask(String label) {
         System.out.print(label + ": ");

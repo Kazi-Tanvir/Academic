@@ -9,8 +9,7 @@ import model.Account;
 import model.Gender;
 import model.User;
 
-import java.util.HashMap;
-import java.util.Map;
+
 import java.util.Scanner;
 
 public class AuthService {

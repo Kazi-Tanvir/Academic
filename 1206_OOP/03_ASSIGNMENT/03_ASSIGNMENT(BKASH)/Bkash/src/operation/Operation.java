@@ -35,7 +35,7 @@ public abstract class Operation {
             throw new InvalidAmountException("Failed : Maximum amount is 25000");
         }
         process();
-        account.addTransactions(new Transaction(IdGenerator.nextId(), type, amount, 0, account.getAccountNumber(), detail));
+        account.addTransactions(new Transaction(IdGenerator.nextId(), type, amount, 0.185, account.getAccountNumber(), detail));
         System.out.println(message());
     }
 

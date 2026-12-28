@@ -4,6 +4,7 @@ import exception.InsufficientBalanceException;
 import exception.InvalidAmountException;
 import exception.UserNotFoundException;
 import model.Account;
+import model.AgentAccount;
 import model.Transaction;
 import model.TransactionType;
 import util.IdGenerator;
@@ -17,14 +18,24 @@ public class SendTransaction extends Operation{
     }
 
     @Override
-    protected void process() throws InvalidAmountException, InsufficientBalanceException, UserNotFoundException {
-        if (type == TransactionType.SEND_MONEY && (receiver == null || receiver == account)){
-            throw new UserNotFoundException("Failed : Invalid receiver.");
+    protected void process() throws InvalidAmountException,
+            InsufficientBalanceException, UserNotFoundException {
+        boolean toPerson = type == TransactionType.SEND_MONEY;
+        boolean toAgent = type == TransactionType.CASH_OUT;
+
+        if (toPerson && (receiver == null || receiver == account || receiver instanceof AgentAccount)) {
+            throw new UserNotFoundException("Invalid receiver.");
         }
+        if (toAgent && (receiver == account || !(receiver instanceof AgentAccount))) {
+            throw new UserNotFoundException("Invalid agent number.");
+        }
+
         account.debit(amount);
-        if (type == TransactionType.SEND_MONEY) {
+
+        if (toPerson || toAgent) {
             receiver.credit(amount);
-            receiver.addTransactions(new Transaction(IdGenerator.nextId(), type, amount, 0, account.getAccountNumber(), receiver.getAccountNumber()));
+            receiver.addTransactions(new Transaction(IdGenerator.nextId(), type, amount, 0,
+                    account.getAccountNumber(), receiver.getAccountNumber()));
         }
     }
 
